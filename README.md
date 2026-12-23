@@ -58,7 +58,7 @@ navigateur et les appels partent vers `undefined`.
 
 | | Web | Note |
 |---|---|---|
-| Connexion | QR (principal) + OTP (repli) | le mobile approuve la session |
+| Connexion | QR uniquement (ordinateurs seulement, `lib/desktopOnly.ts`) | le mobile approuve la session |
 | Liste des conversations | ✅ | temps réel, filtres, recherche |
 | Fil, envoi texte | ✅ | pagination, séparateurs de date, séries |
 | Répondre / réagir / épingler / favori | ✅ | |

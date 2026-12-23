@@ -187,34 +187,11 @@
     "cancel": "Annuler"
   },
   "login": {
-    "title": "Connexion à Nexa Web",
-    "qr_hint": "Scannez ce code depuis l'application mobile.",
-    "qr_expired": "Code expiré.",
     "qr_refresh": "Générer un nouveau code",
-    "by_phone": "Se connecter par numéro",
-    "by_qr": "Se connecter par QR",
-    "phone_hint": "Entrez votre numéro pour recevoir un code.",
-    "first_name": "Prénom (si nouveau compte)",
-    "get_code": "Recevoir un code",
-    "sending": "Envoi…",
-    "sign_in": "Se connecter",
-    "verifying": "Vérification…",
-    "resend": "Renvoyer le code",
-    "invalid_code": "Code invalide",
     "qr_title": "Code à scanner",
     "qr_failed": "Impossible de générer le code",
-    "code_sent": "Code envoyé au {{phone}}.",
-    "change_number": "Changer de numéro",
-    "back_to_qr": "Revenir au code QR",
-    "use_number": "Se connecter avec mon numéro",
-    "resend_in": "Renvoyer ({{seconds}} s)",
     "qr_heading": "Connectez-vous\nd’un simple *scan.*",
     "qr_help": "Sur votre téléphone, ouvrez Nexa, puis Vous → Nexa Web.",
-    "phone_heading": "Votre *numéro.*",
-    "code_heading": "Votre *code.*",
-    "phone_label": "Numéro de téléphone",
-    "phone_example": "+33 6 12 34 56 78",
-    "code_label": "Code reçu par SMS",
     "toggle_theme": "Changer de thème"
   },
   "list": {
@@ -531,5 +508,10 @@
     "today": "Aujourd'hui",
     "yesterday": "Hier"
   },
-  "server_error": "Erreur serveur"
+  "server_error": "Erreur serveur",
+  "desktop_only": {
+    "title": "Nexa Web, c’est sur *ordinateur.*",
+    "body": "Sur téléphone et tablette, utilisez l’application Nexa.",
+    "get_app": "Obtenir l’application"
+  }
 }

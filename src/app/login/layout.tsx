@@ -1,11 +1,6 @@
-import { Inter } from 'next/font/google';
+import { brandFont } from '@/lib/brandFont';
 
-/**
- * L'écran de connexion reprend l'habillage du site vitrine (dépôt `nexa-site`), police comprise :
- * on y arrive souvent depuis nexatalk.io. La messagerie, elle, garde sa propre police.
- */
-const inter = Inter({ subsets: ['latin', 'latin-ext'] });
-
+/** L'écran de connexion reprend l'habillage du site vitrine ; la messagerie garde sa police. */
 export default function LoginLayout({ children }: { children: React.ReactNode }) {
-  return <div className={`${inter.className} flex min-h-dvh flex-col`}>{children}</div>;
+  return <div className={`${brandFont.className} flex min-h-dvh flex-col`}>{children}</div>;
 }

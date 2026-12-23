@@ -1,7 +1,9 @@
-import { cookies } from 'next/headers';
+import { cookies, headers } from 'next/headers';
 import type { Metadata } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
 import './globals.css';
+import { isMobileUserAgent } from '@/lib/desktopOnly';
+import { DesktopOnly } from '@/components/DesktopOnly';
 import { I18nProvider } from '@/components/I18nProvider';
 // ⚠️ Depuis `lib/languages` et non `lib/i18n` : ce layout est un composant SERVEUR, et
 // `lib/i18n` est marqué `'use client'`.
@@ -59,6 +61,8 @@ export default async function RootLayout({ children }: LayoutProps<'/'>) {
   const choix = jar.get(THEME_COOKIE)?.value;
   const theme = isThemeChoice(choix) ? choix : null;
 
+  const mobile = isMobileUserAgent((await headers()).get('user-agent'));
+
   return (
     <html
       lang={lang}
@@ -72,7 +76,9 @@ export default async function RootLayout({ children }: LayoutProps<'/'>) {
       style={{ colorScheme: theme ?? 'light dark' }}
     >
       <body className="min-h-full flex flex-col">
-        <I18nProvider lang={lang}>{children}</I18nProvider>
+        <I18nProvider lang={lang}>
+          <DesktopOnly mobile={mobile}>{children}</DesktopOnly>
+        </I18nProvider>
       </body>
     </html>
   );

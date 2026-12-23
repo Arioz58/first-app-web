@@ -1,6 +1,5 @@
-import { apiRequest } from './api';
 import { BASE_URL } from './config';
-import { clearSession, getAccessToken, getRefreshToken, isTokenExpired, saveSession } from './storage';
+import { clearSession, getAccessToken, getRefreshToken, isTokenExpired } from './storage';
 import { clearToasts } from './toasts';
 
 export type AuthUser = {
@@ -8,39 +7,6 @@ export type AuthUser = {
   name: string;
   phone: string;
   photoUrl: string | null;
-};
-
-/**
- * Demande d'un code OTP.
- *
- * `mode` reprend le contrat du mobile : `login` refuse si le compte n'existe pas, `signup`
- * refuse s'il existe déjà. Sans `mode`, le serveur accepte les deux.
- */
-export const sendCode = (phone: string, mode?: 'login' | 'signup') =>
-  apiRequest<{ message: string }>('/auth/send-code', {
-    method: 'POST',
-    body: { phone, ...(mode ? { mode } : {}) },
-    auth: false,
-  });
-
-/** Vérifie le code et ouvre la session. `name` n'est utilisé qu'à la création du compte. */
-export const verifyCode = async (phone: string, code: string, name?: string) => {
-  const data = await apiRequest<{
-    accessToken: string;
-    refreshToken: string;
-    user: AuthUser;
-  }>('/auth/verify-code', {
-    method: 'POST',
-    body: { phone, code, ...(name ? { name } : {}) },
-    auth: false,
-  });
-
-  saveSession({
-    accessToken: data.accessToken,
-    refreshToken: data.refreshToken,
-    userId: data.user.id,
-  });
-  return data.user;
 };
 
 export const logout = () => {

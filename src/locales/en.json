@@ -187,34 +187,11 @@
     "cancel": "Cancel"
   },
   "login": {
-    "title": "Sign in to Nexa Web",
-    "qr_hint": "Scan this code from the mobile app.",
-    "qr_expired": "Code expired.",
     "qr_refresh": "Generate a new code",
-    "by_phone": "Sign in with phone number",
-    "by_qr": "Sign in with QR",
-    "phone_hint": "Enter your phone number to receive a code.",
-    "first_name": "First name (if new account)",
-    "get_code": "Get a code",
-    "sending": "Sending…",
-    "sign_in": "Sign in",
-    "verifying": "Verifying…",
-    "resend": "Resend the code",
-    "invalid_code": "Invalid code",
     "qr_title": "Code to scan",
     "qr_failed": "Could not generate the code",
-    "code_sent": "Code sent to {{phone}}.",
-    "change_number": "Change number",
-    "back_to_qr": "Back to the QR code",
-    "use_number": "Sign in with my number",
-    "resend_in": "Resend ({{seconds}}s)",
     "qr_heading": "Sign in with\na simple *scan.*",
     "qr_help": "On your phone, open Nexa, then You → Nexa Web.",
-    "phone_heading": "Your *number.*",
-    "code_heading": "Your *code.*",
-    "phone_label": "Phone number",
-    "phone_example": "+44 7400 123456",
-    "code_label": "Code received by SMS",
     "toggle_theme": "Change theme"
   },
   "list": {
@@ -531,5 +508,10 @@
     "today": "Today",
     "yesterday": "Yesterday"
   },
-  "server_error": "Server error"
+  "server_error": "Server error",
+  "desktop_only": {
+    "title": "Nexa Web is for *computers.*",
+    "body": "On your phone or tablet, use the Nexa app.",
+    "get_app": "Get the app"
+  }
 }

@@ -187,34 +187,11 @@
     "cancel": "İptal"
   },
   "login": {
-    "title": "Nexa Web'e giriş",
-    "qr_hint": "Bu kodu mobil uygulamadan tarayın.",
-    "qr_expired": "Kodun süresi doldu.",
     "qr_refresh": "Yeni kod oluştur",
-    "by_phone": "Telefon numarasıyla giriş",
-    "by_qr": "QR ile giriş",
-    "phone_hint": "Kod almak için numaranızı girin.",
-    "first_name": "Ad (yeni hesapsa)",
-    "get_code": "Kod al",
-    "sending": "Gönderiliyor…",
-    "sign_in": "Giriş yap",
-    "verifying": "Doğrulanıyor…",
-    "resend": "Kodu tekrar gönder",
-    "invalid_code": "Geçersiz kod",
     "qr_title": "Taranacak kod",
     "qr_failed": "Kod oluşturulamadı",
-    "code_sent": "Kod {{phone}} numarasına gönderildi.",
-    "change_number": "Numarayı değiştir",
-    "back_to_qr": "QR koda dön",
-    "use_number": "Numaramla giriş yap",
-    "resend_in": "Tekrar gönder ({{seconds}} sn)",
     "qr_heading": "Tek bir taramayla\n*bağlanın.*",
     "qr_help": "Telefonunuzda Nexa’yı açın, ardından Siz → Nexa Web.",
-    "phone_heading": "*Numaranız.*",
-    "code_heading": "*Kodunuz.*",
-    "phone_label": "Telefon numarası",
-    "phone_example": "+90 532 123 45 67",
-    "code_label": "SMS ile gelen kod",
     "toggle_theme": "Temayı değiştir"
   },
   "list": {
@@ -531,5 +508,10 @@
     "today": "Bugün",
     "yesterday": "Dün"
   },
-  "server_error": "Sunucu hatası"
+  "server_error": "Sunucu hatası",
+  "desktop_only": {
+    "title": "Nexa Web yalnızca *bilgisayarda.*",
+    "body": "Telefonda ve tablette Nexa uygulamasını kullanın.",
+    "get_app": "Uygulamayı edinin"
+  }
 }

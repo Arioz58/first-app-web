@@ -1,3 +1,4 @@
+import i18n from '@/lib/i18n';
 import { BASE_URL } from './config';
 import {
   clearSession,
@@ -170,7 +171,7 @@ export const apiRequest = async <T>(
   const data = text ? JSON.parse(text) : null;
 
   if (!res.ok) {
-    const error = new Error(data?.message || 'Erreur serveur') as ApiError;
+    const error = new Error(data?.message || i18n.t('server_error')) as ApiError;
     error.status = res.status;
     throw error;
   }

@@ -71,7 +71,7 @@ export function FriendsPanel({
    * (`(['friends', ...] as Tab[]).map((t) => …)`). Garder le nom habituel masquerait l'un par
    * l'autre à l'intérieur de la boucle, là où les deux servent.
    */
-  const { t: tr } = useTranslation();
+  const { t: tr, i18n } = useTranslation();
   const [tab, setTab] = useState<Tab>('friends');
   const [friends, setFriends] = useState<Friend[]>([]);
   const [received, setReceived] = useState<FriendRequest[]>([]);
@@ -333,7 +333,7 @@ export function FriendsPanel({
                         run(`refuse:${r.requestId}`, () => refuseFriendRequest(r.requestId)),
                     },
                   ],
-                  new Date(r.createdAt).toLocaleDateString(),
+                  new Date(r.createdAt).toLocaleDateString(i18n.language),
                 ),
               )}
             </ul>
@@ -386,7 +386,7 @@ export function FriendsPanel({
                       run(`cancel:${r.requestId}`, () => cancelFriendRequest(r.requestId)),
                   },
                 ],
-                tr('friends.sent_on', { date: new Date(r.createdAt).toLocaleDateString() }),
+                tr('friends.sent_on', { date: new Date(r.createdAt).toLocaleDateString(i18n.language) }),
               ),
             )}
             {/* ⚠️ Toujours proposé, pas seulement sur liste vide : sinon envoyer une première

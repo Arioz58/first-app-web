@@ -52,7 +52,7 @@ export function MediaGalleryView({
   onBack: () => void;
   onOpenMedia: (message: Message) => void;
 }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [category, setCategory] = useState('media');
   const [items, setItems] = useState<Message[]>([]);
   const [loading, setLoading] = useState(true);
@@ -204,7 +204,7 @@ export function MediaGalleryView({
                       {labelOf(m, category, t)}
                     </span>
                     <span className="block text-xs text-slate-400">
-                      {new Date(m.createdAt).toLocaleDateString()}
+                      {new Date(m.createdAt).toLocaleDateString(i18n.language)}
                       {m.fileSize ? ` · ${formatFileSize(m.fileSize)}` : ''}
                     </span>
                   </span>

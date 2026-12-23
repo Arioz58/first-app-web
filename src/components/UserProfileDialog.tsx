@@ -42,7 +42,7 @@ export function UserProfileDialog({
   onClose: () => void;
   onOpenConversation: (conversationId: string) => void;
 }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [profile, setProfile] = useState<UserProfile | null>(null);
   const [mutual, setMutual] = useState<{ id: string; name: string; photoUrl: string | null }[]>([]);
   const [loading, setLoading] = useState(true);
@@ -206,7 +206,7 @@ export function UserProfileDialog({
                 {!profile.online && profile.lastSeenAt && (
                   <p className="mt-0.5 text-sm text-slate-400">
                     {t('profile_user.last_seen', {
-                      date: new Date(profile.lastSeenAt).toLocaleDateString(),
+                      date: new Date(profile.lastSeenAt).toLocaleDateString(i18n.language),
                     })}
                   </p>
                 )}

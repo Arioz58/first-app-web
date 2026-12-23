@@ -450,7 +450,7 @@ export function DetailsPanel({
                   </p>
                 )}
                 <p className="mt-1 text-sm text-slate-400">
-                  {meta.members.length} membres
+                  {t('chat.members', { count: meta.members.length })}
                   {myRole && myRole !== 'member' ? ` · ${t('details.you_are_role', { role: t(`roles.${myRole}_low`) })}` : ''}
                 </p>
               </>
@@ -475,8 +475,7 @@ export function DetailsPanel({
                 )}
                 {profile.mutualFriendsCount > 0 && (
                   <p className="mt-1 text-sm text-slate-400">
-                    {profile.mutualFriendsCount} ami
-                    {profile.mutualFriendsCount > 1 ? 's' : ''} en commun
+                    {t('profile_user.mutual', { count: profile.mutualFriendsCount })}
                   </p>
                 )}
               </>
@@ -608,7 +607,7 @@ export function DetailsPanel({
                 <span className="flex h-9 w-9 items-center justify-center rounded-full bg-blue-50 dark:bg-blue-900/30">
                   <IconAddMember size={16} />
                 </span>
-                Ajouter des membres
+                {t('details.add_members')}
               </button>
             )}
             <ul className="px-2">

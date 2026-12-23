@@ -1,5 +1,6 @@
 'use client';
 
+import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import { MorphIcon } from 'morphicons/react';
 import { Pause as PauseNode, Play as PlayNode } from 'lucide';
@@ -37,6 +38,7 @@ export function AudioMessage({
   durationMs?: number | null;
   mine: boolean;
 }) {
+  const { t } = useTranslation();
   const audioRef = useRef<HTMLAudioElement>(null);
   const [joue, setJoue] = useState(false);
   const [position, setPosition] = useState(0);
@@ -115,7 +117,7 @@ export function AudioMessage({
         onClick={basculer}
         whileTap={{ scale: 0.88 }}
         transition={snappy}
-        aria-label={joue ? 'Pause' : 'Play'}
+        aria-label={t(joue ? 'voice.pause' : 'voice.play')}
         className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${
           mine ? 'bg-white/25 text-white' : 'bg-[#1E40AF] text-white'
         }`}

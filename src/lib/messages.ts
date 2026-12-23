@@ -1,3 +1,4 @@
+import i18n from '@/lib/i18n';
 import { apiRequest } from './api';
 import type { Member } from './conversations';
 import type { CallInfo } from '@/lib/calls';
@@ -196,13 +197,13 @@ export const dayLabel = (iso: string): string => {
   const today = new Date();
   const yesterday = new Date(today);
   yesterday.setDate(today.getDate() - 1);
-  if (d.toDateString() === today.toDateString()) return "Aujourd'hui";
-  if (d.toDateString() === yesterday.toDateString()) return 'Hier';
+  if (d.toDateString() === today.toDateString()) return i18n.t('time.today');
+  if (d.toDateString() === yesterday.toDateString()) return i18n.t('time.yesterday');
   if (today.getTime() - d.getTime() < 6 * 24 * 3600 * 1000) {
-    return d.toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' });
+    return d.toLocaleDateString(i18n.language, { weekday: 'long', day: 'numeric', month: 'long' });
   }
   const sameYear = d.getFullYear() === today.getFullYear();
-  return d.toLocaleDateString(undefined, {
+  return d.toLocaleDateString(i18n.language, {
     day: 'numeric',
     month: 'long',
     ...(sameYear ? {} : { year: 'numeric' }),
@@ -210,7 +211,7 @@ export const dayLabel = (iso: string): string => {
 };
 
 export const formatTime = (iso: string) =>
-  new Date(iso).toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
+  new Date(iso).toLocaleTimeString(i18n.language, { hour: '2-digit', minute: '2-digit' });
 
 /**
  * Compte les pictogrammes d'un message qui n'en contient QUE.

@@ -137,20 +137,20 @@ export const messagePreview = (
   if (msg.mediaType) {
     switch (msg.mediaType) {
       case 'image':
-        return { kind: 'photo', text: 'Photo' };
+        return { kind: 'photo', text: i18n.t('chat.quote_photo') };
       case 'video':
-        return { kind: 'video', text: 'Vidéo' };
+        return { kind: 'video', text: i18n.t('chat.quote_video') };
       case 'audio':
-        return { kind: 'audio', text: 'Message vocal' };
+        return { kind: 'audio', text: i18n.t('chat.quote_audio') };
       case 'document':
-        return { kind: 'document', text: 'Document' };
+        return { kind: 'document', text: i18n.t('chat.quote_document') };
       case 'gif':
         return { kind: 'gif', text: 'GIF' };
       default:
         break;
     }
   }
-  if (msg.type === 'location') return { kind: 'location', text: 'Position' };
+  if (msg.type === 'location') return { kind: 'location', text: i18n.t('chat.quote_location') };
   return { kind: null, text: msg.content ?? '' };
 };
 
@@ -169,13 +169,13 @@ export const formatListDate = (iso: string): string => {
   yesterday.setDate(today.getDate() - 1);
 
   if (d.toDateString() === today.toDateString()) {
-    return d.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
+    return d.toLocaleTimeString(i18n.language, { hour: '2-digit', minute: '2-digit' });
   }
-  if (d.toDateString() === yesterday.toDateString()) return 'Hier';
+  if (d.toDateString() === yesterday.toDateString()) return i18n.t('time.yesterday');
   if (today.getTime() - d.getTime() < 6 * 24 * 3600 * 1000) {
-    return d.toLocaleDateString(undefined, { weekday: 'long' });
+    return d.toLocaleDateString(i18n.language, { weekday: 'long' });
   }
-  return d.toLocaleDateString(undefined, { day: '2-digit', month: '2-digit', year: '2-digit' });
+  return d.toLocaleDateString(i18n.language, { day: '2-digit', month: '2-digit', year: '2-digit' });
 };
 
 // --- Amis et création de conversations ---

@@ -1,3 +1,4 @@
+import i18n from '@/lib/i18n';
 import { apiRequest } from './api';
 
 /**
@@ -75,7 +76,7 @@ export const uploadFile = async (file: File, folder: 'chat' | 'stories' = 'chat'
 /** Taille lisible, pour les cartes de document. */
 export const formatFileSize = (bytes?: number | null): string => {
   if (!bytes) return '';
-  const units = ['o', 'Ko', 'Mo', 'Go'];
+  const units = i18n.language === 'fr' ? ['o', 'Ko', 'Mo', 'Go'] : ['B', 'KB', 'MB', 'GB'];
   let n = bytes;
   let i = 0;
   while (n >= 1024 && i < units.length - 1) {

@@ -16,10 +16,16 @@ import {
 const geistSans = Geist({ variable: '--font-geist-sans', subsets: ['latin'] });
 const geistMono = Geist_Mono({ variable: '--font-geist-mono', subsets: ['latin'] });
 
-export const metadata: Metadata = {
-  title: 'Nexa Web',
-  description: 'Messagerie Nexa dans le navigateur.',
+const DESCRIPTION: Record<Language, string> = {
+  tr: 'Nexa mesajlaşma, tarayıcınızda.',
+  fr: 'La messagerie Nexa dans le navigateur.',
+  en: 'Nexa messaging in your browser.',
 };
+
+export async function generateMetadata(): Promise<Metadata> {
+  const lang = (await cookies()).get(LANG_COOKIE)?.value;
+  return { title: 'Nexa Web', description: DESCRIPTION[isLanguage(lang) ? lang : 'tr'] };
+}
 
 /**
  * Le thème est décidé par le SERVEUR, à partir d'un cookie.

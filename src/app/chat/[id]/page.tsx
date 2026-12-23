@@ -50,6 +50,7 @@ import {
   buildRows,
   rowAnchorId,
   dayLabel,
+  formatTime,
   deleteMessage,
   editMessage,
   fetchAround,
@@ -117,7 +118,7 @@ const AT_BOTTOM_PX = 120;
 const LOAD_OLDER_PX = 300;
 
 export default function ThreadPage() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const router = useRouter();
   /**
    * Message à rejoindre, passé dans l'ADRESSE (`?m=<id>`) par la recherche globale.
@@ -1493,16 +1494,16 @@ export default function ThreadPage() {
           // (type refusé), le PUT vers S3, ou le socket qui a échoué.
           console.error('[vocal] envoi échoué', err);
           window.alert(
-            `Échec de l'envoi du message vocal : ${
-              err instanceof Error ? err.message : String(err)
-            }`,
+            t('voice.send_failed', {
+              reason: err instanceof Error ? err.message : String(err),
+            }),
           );
         } finally {
           setUploading(false);
         }
       })();
     },
-    [id],
+    [id, t],
   );
 
   /**
@@ -1538,19 +1539,19 @@ export default function ThreadPage() {
 
   /** Sous-titre : frappe > en ligne > vu le… — même priorité que le mobile. */
   const subtitle = peerTyping
-    ? 'écrit…'
+    ? t('chat.typing')
     : meta?.type === 'group'
-      ? `${meta.members.length} membres`
+      ? t('chat.members', { count: meta.members.length })
       : presence.online
-        ? 'en ligne'
+        ? t('chat.online')
         : presence.lastSeenAt
-          ? `vu le ${new Date(presence.lastSeenAt).toLocaleDateString(undefined, {
-              day: '2-digit',
-              month: '2-digit',
-            })} à ${new Date(presence.lastSeenAt).toLocaleTimeString(undefined, {
-              hour: '2-digit',
-              minute: '2-digit',
-            })}`
+          ? t('chat.last_seen', {
+              date: new Date(presence.lastSeenAt).toLocaleDateString(i18n.language, {
+                day: '2-digit',
+                month: '2-digit',
+              }),
+              time: formatTime(presence.lastSeenAt),
+            })
           : '';
 
   /**
@@ -1866,7 +1867,7 @@ export default function ThreadPage() {
           </div>
         ) : rows.length === 0 ? (
           <p className="py-16 text-center text-sm text-slate-400">
-            Dites bonjour à {title} !
+            {t('chat.say_hello', { name: title })}
           </p>
         ) : (
           <div
@@ -1884,7 +1885,7 @@ export default function ThreadPage() {
           >
             {!hasOlder && (
               <p className="pb-4 text-center text-xs text-slate-400">
-                Début de la conversation
+                {t('chat.start')}
               </p>
             )}
             {rows.map((row, i) => {

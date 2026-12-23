@@ -148,7 +148,7 @@ export function ForwardDialog({
             onClick={onClose}
             className="flex-1 rounded-xl border border-slate-200 py-2.5 text-sm dark:border-zinc-700 dark:text-zinc-200"
           >
-            Annuler
+            {t('common.cancel')}
           </button>
           <button
             disabled={!picked.length}
@@ -158,7 +158,7 @@ export function ForwardDialog({
             }}
             className="flex-1 rounded-xl bg-[#1E40AF] py-2.5 text-sm font-semibold text-white disabled:opacity-40"
           >
-            Envoyer{picked.length ? ` (${picked.length})` : ''}
+            {t('thread.send')}{picked.length ? ` (${picked.length})` : ''}
           </button>
         </div>
       </motion.div>

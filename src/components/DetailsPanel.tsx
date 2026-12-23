@@ -65,6 +65,7 @@ import {
   muteOptions,
   muteConversation,
   type Conversation,
+  onConversationCleared,
 } from '@/lib/conversations';
 import {
   blockUser,
@@ -237,6 +238,19 @@ export function DetailsPanel({
         .catch(() => {});
     }
   }, [open, meta, isGroup, other]);
+
+  // Conversation effacée pendant que le panneau est ouvert : plus aucun média, épinglé ni favori.
+  const metaId = meta?.id;
+  useEffect(() => {
+    if (!metaId) return;
+    return onConversationCleared(metaId, () => {
+      setCounts(null);
+      setGallery([]);
+      setPins([]);
+      setStarred([]);
+      setGalleryOpen(false);
+    });
+  }, [metaId]);
 
   /**
    * ⚠️ Plus de garde sur `open` : c'est le PARENT qui monte et démonte le panneau, enveloppé

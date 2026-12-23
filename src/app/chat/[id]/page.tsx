@@ -92,6 +92,7 @@ import { DetailsPanel } from '@/components/DetailsPanel';
 import {
   fetchConversations,
   clearConversation,
+  onConversationCleared,
   deleteConversation,
   muteConversation,
   muteOptions,
@@ -199,6 +200,16 @@ export default function ThreadPage() {
   /** Message en cours de modification — le composeur bascule alors en édition. */
   const [editing, setEditing] = useState<{ id: string; original: string } | null>(null);
   const [flags, setFlags] = useState<Flags>({ pinned: [], starred: [] });
+  // ⚠️ Vidé tout de suite plutôt que rechargé : le serveur ne renverra plus rien. Par événement,
+  // car on peut aussi effacer depuis la LISTE, la conversation restant affichée à côté.
+  useEffect(
+    () =>
+      onConversationCleared(id, () => {
+        setMessages([]);
+        setFlags({ pinned: [], starred: [] });
+      }),
+    [id],
+  );
   /** Message rejoint (citation, épinglé, recherche) : surligné brièvement. */
   const [highlightId, setHighlightId] = useState<string | null>(null);
   const [uploading, setUploading] = useState(false);
@@ -2228,9 +2239,6 @@ export default function ThreadPage() {
       onConfirm={() => {
         void clearConversation(id)
           .then(() => {
-            // ⚠️ Vidé tout de suite plutôt que rechargé : le serveur ne renverra plus rien,
-            // et une requête de plus ne ferait que retarder ce qu'on sait déjà.
-            setMessages([]);
             setClearOpen(false);
           })
           .catch((e) => window.alert(e.message));

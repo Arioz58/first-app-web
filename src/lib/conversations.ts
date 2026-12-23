@@ -234,8 +234,22 @@ export const archiveConversation = (id: string, archived: boolean) =>
  * ⚠️ Côté serveur, et non un réglage local : c'est ce qui permet au web de l'offrir, et à
  * l'effacement de survivre à une réinstallation. Rien n'est supprimé chez le correspondant.
  */
-export const clearConversation = (id: string) =>
-  apiRequest(`/conversations/${id}/clear`, { method: 'POST' });
+export const clearConversation = async (id: string) => {
+  await apiRequest(`/conversations/${id}/clear`, { method: 'POST' });
+  // Liste, fil et panneau de détails sont montés côte à côte : celui qui efface prévient les autres.
+  window.dispatchEvent(new CustomEvent(CLEARED_EVENT, { detail: id }));
+};
+
+const CLEARED_EVENT = 'nexa:conversation-cleared';
+
+/** Prévient quand cette conversation (`null` : n'importe laquelle) vient d'être effacée, d'où que vienne l'action. */
+export const onConversationCleared = (id: string | null, run: () => void): (() => void) => {
+  const listener = (e: Event) => {
+    if (id === null || (e as CustomEvent<string>).detail === id) run();
+  };
+  window.addEventListener(CLEARED_EVENT, listener);
+  return () => window.removeEventListener(CLEARED_EVENT, listener);
+};
 
 /**
  * Supprimer la discussion POUR MOI — elle quitte ma liste et son historique m'est masqué.

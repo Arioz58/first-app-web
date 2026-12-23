@@ -51,6 +51,7 @@ import { hasSession } from '@/lib/auth';
 import {
   archiveConversation,
   clearConversation,
+  onConversationCleared,
   deleteConversation,
   conversationName,
   conversationPhoto,
@@ -344,6 +345,9 @@ export function ConversationList({ initialCollapsed }: { initialCollapsed: boole
       }
     })();
   }, [showOffline]);
+
+  // Discussion effacée, d'ici ou depuis le fil ouvert : son aperçu ne doit pas rester affiché.
+  useEffect(() => onConversationCleared(null, load), [load]);
 
   useEffect(() => {
     setSessionExpiredHandler(() => router.replace('/login'));
@@ -1213,8 +1217,8 @@ export function ConversationList({ initialCollapsed }: { initialCollapsed: boole
           if (!id) return;
           // ⚠️ RECHARGÉ et non corrigé sur place : l'aperçu, la date de tri et le compteur de
           // non-lus changent tous les trois. Les recalculer ici dupliquerait la règle du
-          // serveur, qui fait foi.
-          void clearConversation(id).then(load).catch(() => load());
+          // serveur, qui fait foi. (Rechargé par `onConversationCleared`, plus haut.)
+          void clearConversation(id).catch(() => load());
         }}
         onClose={() => setClearFor(null)}
       />

@@ -1,9 +1,11 @@
 'use client';
 
+import { motion } from 'framer-motion';
 import QRCode from 'qrcode';
 import { useTranslation } from 'react-i18next';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { createWebSession, waitForApproval } from '@/lib/webSession';
+import { Logo } from '@/components/Logo';
 import type { AuthUser } from '@/lib/auth';
 
 /**
@@ -19,8 +21,6 @@ export function QrLogin({ onConnected }: { onConnected: (user: AuthUser) => void
   const { t } = useTranslation();
   const [dataUrl, setDataUrl] = useState<string | null>(null);
   const [error, setError] = useState('');
-  /** Compte à rebours affiché — sinon un QR qui se renouvelle paraît clignoter sans raison. */
-  const [seconds, setSeconds] = useState(0);
 
   const stopRef = useRef<(() => void) | null>(null);
   const renewRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -54,14 +54,15 @@ export function QrLogin({ onConnected }: { onConnected: (user: AuthUser) => void
         // plus riche donnerait de l'information à qui photographie l'écran.
         setDataUrl(
           await QRCode.toDataURL(session.token, {
-            width: 320,
-            margin: 1,
-            color: { dark: '#0f172a', light: '#ffffff' },
+            width: 720,
+            margin: 0,
+            // ⚠️ Correction MAXIMALE : le logo posé au centre cache une partie du code.
+            errorCorrectionLevel: 'H',
+            color: { dark: '#2236b6', light: '#ffffff' },
           }),
         );
 
         const remaining = new Date(session.expiresAt).getTime() - Date.now();
-        setSeconds(Math.max(0, Math.round(remaining / 1000)));
 
         stopRef.current = waitForApproval(session.token, (user) =>
           onConnectedRef.current(user),
@@ -88,36 +89,34 @@ export function QrLogin({ onConnected }: { onConnected: (user: AuthUser) => void
     };
   }, [start]);
 
-  // Compte à rebours purement visuel.
-  useEffect(() => {
-    if (seconds <= 0) return;
-    const id = setInterval(() => setSeconds((s) => Math.max(0, s - 1)), 1000);
-    return () => clearInterval(id);
-  }, [seconds]);
-
+  // Carte toujours BLANCHE, même en thème sombre : un code clair sur fond sombre se scanne mal.
   return (
     <div className="flex flex-col items-center">
-      <div className="rounded-2xl bg-white p-4 shadow-sm ring-1 ring-slate-200 dark:ring-zinc-700">
-        {dataUrl ? (
-          // eslint-disable-next-line @next/next/no-img-element -- image générée en data URL
-          <img src={dataUrl} alt={t('login.qr_title')} width={240} height={240} />
-        ) : (
-          <div className="h-[240px] w-[240px] animate-pulse rounded-xl bg-slate-100" />
-        )}
+      <div className="relative rounded-[40px] bg-white p-7 shadow-[0_4px_14px_rgba(0,0,0,0.18)] sm:p-8">
+        <div className="relative size-[232px] sm:size-[260px]">
+          {dataUrl && (
+            // Clé = le code : chaque renouvellement arrive en fondu au lieu de clignoter.
+            <motion.div key={dataUrl} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.4 }}>
+              {/* eslint-disable-next-line @next/next/no-img-element -- image générée en data URL */}
+              <img src={dataUrl} alt={t('login.qr_title')} className="size-full" />
+              <span className="absolute left-1/2 top-1/2 flex size-[58px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-2xl bg-white text-[#2236b6]">
+                <Logo className="h-[42px]" />
+              </span>
+            </motion.div>
+          )}
+        </div>
+        {/* eslint-disable-next-line @next/next/no-img-element -- petit SVG décoratif */}
+        <img src="/login/sticker-bubbles.svg" alt="" className="pointer-events-none absolute -right-9 -top-11 w-[84px] rotate-6" />
       </div>
 
-      <ol className="mt-6 space-y-1.5 text-sm text-slate-500 dark:text-zinc-400">
-        <li>1. Ouvrez Nexa sur votre téléphone</li>
-        <li>2. Allez dans Vous → Nexa Web</li>
-        <li>3. Scannez ce code</li>
-      </ol>
-
-      {seconds > 0 && (
-        <p className="mt-4 text-xs text-slate-400">
-          Ce code expire dans {seconds}s — il se renouvelle tout seul.
-        </p>
+      {error && (
+        <div role="alert" className="mt-6 text-center text-[15px]">
+          <p className="text-red-600 dark:text-red-400">{error}</p>
+          <button type="button" onClick={start} className="mt-1 font-semibold underline underline-offset-4">
+            {t('login.qr_refresh')}
+          </button>
+        </div>
       )}
-      {error && <p className="mt-3 text-sm text-red-500">{error}</p>}
     </div>
   );
 }

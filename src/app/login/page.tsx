@@ -4,12 +4,38 @@ import { useRouter } from 'next/navigation';
 import { useTranslation } from 'react-i18next';
 import { useEffect, useRef, useState } from 'react';
 import { hasSession, sendCode, verifyCode } from '@/lib/auth';
+import { Logo } from '@/components/Logo';
 import { QrLogin } from '@/components/QrLogin';
+import { ThemeToggle } from '@/components/ThemeToggle';
 
 /** Longueur du code OTP — alignée sur le mobile (6 champs individuels). */
 const CODE_LENGTH = 6;
 /** Attente avant de pouvoir redemander un code, comme sur mobile. */
 const RESEND_COOLDOWN = 45;
+
+const FIELD =
+  'w-full rounded-2xl border-2 border-black/10 bg-white px-5 py-3.5 text-[17px] outline-none transition-colors placeholder:text-black/35 focus:border-[#2236b6] dark:border-white/15 dark:bg-white/5 dark:placeholder:text-white/35 dark:focus:border-[#8c9bff]';
+/** Bouton principal du site vitrine : sticker bleu à bord blanc découpé. */
+const PRIMARY =
+  'w-full rounded-full border-4 border-white bg-[#2236b6] py-2.5 text-[18px] font-bold tracking-[-0.03em] text-white shadow-[0_4px_4px_rgba(0,0,0,0.25)] transition-colors hover:bg-[#1a2a94] disabled:opacity-50';
+const LINK = 'underline-offset-4 hover:underline disabled:no-underline disabled:opacity-50';
+
+/** `*mot*` = mot en bleu, `\n` = retour à la ligne — même écriture que le site vitrine. */
+function Heading({ text }: { text: string }) {
+  return (
+    <h1 className="whitespace-pre-line text-center text-[38px] font-bold leading-[1.12] tracking-[-0.03em] sm:text-[52px]">
+      {text.split('*').map((part, i) =>
+        i % 2 ? (
+          <span key={i} className="text-[#2236b6] dark:text-[#8c9bff]">
+            {part}
+          </span>
+        ) : (
+          part
+        ),
+      )}
+    </h1>
+  );
+}
 
 export default function LoginPage() {
   const { t } = useTranslation();
@@ -73,121 +99,121 @@ export default function LoginPage() {
     }
   };
 
+  const heading = mode === 'qr' ? 'qr_heading' : step === 'phone' ? 'phone_heading' : 'code_heading';
+
   return (
-    <main className="flex min-h-dvh items-center justify-center bg-slate-50 px-4 dark:bg-zinc-950">
-      <div className="w-full max-w-sm rounded-3xl bg-white p-8 shadow-xl dark:bg-zinc-900">
-        <h1 className="text-3xl font-bold text-[#1E40AF] dark:text-blue-400">Nexa</h1>
-        <p className="mt-1 text-sm text-slate-500 dark:text-zinc-400">
+    <main className="flex flex-1 flex-col bg-[#f8f8f8] px-5 text-black dark:bg-zinc-950 dark:text-white">
+      <header className="flex items-center justify-between pt-8 sm:px-8">
+        <div className="flex items-center gap-0.5 text-[28px] font-bold tracking-[-0.03em] text-[#2236b6] dark:text-white">
+          <Logo className="h-[42px]" />
+          Nexa
+        </div>
+        <ThemeToggle />
+      </header>
+
+      <div className="mx-auto flex w-full max-w-[560px] flex-1 flex-col items-center justify-center py-10">
+        <Heading text={t(`login.${heading}`)} />
+        <p className="mt-3 text-center text-[17px] font-medium text-black/65 dark:text-white/65">
           {mode === 'qr'
-            ? t('login.qr_scan_hint')
+            ? t('login.qr_help')
             : step === 'phone'
               ? t('login.phone_hint')
-              : `Code envoyé au ${phone}.`}
+              : t('login.code_sent', { phone })}
         </p>
 
-        {mode === 'qr' ? (
-          <div className="mt-6">
+        <div className={mode === 'qr' ? 'mt-10' : 'mt-8 w-full max-w-[360px]'}>
+          {mode === 'qr' ? (
             <QrLogin onConnected={() => router.replace('/chat')} />
-            <button
-              type="button"
-              onClick={() => setMode('phone')}
-              className="mt-6 w-full text-center text-sm text-slate-500 hover:underline dark:text-zinc-400"
-            >
-              Se connecter avec mon numéro
-            </button>
-          </div>
-        ) : (
-        <>
-
-        {step === 'phone' ? (
-          <form onSubmit={submitPhone} className="mt-6 space-y-3">
-            <input
-              type="tel"
-              inputMode="tel"
-              autoFocus
-              required
-              value={phone}
-              onChange={(e) => setPhone(e.target.value)}
-              placeholder="+33 6 12 34 56 78"
-              className="w-full rounded-xl border border-slate-200 px-4 py-3 text-base outline-none focus:border-[#1E40AF] dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-100"
-            />
-            <input
-              type="text"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              placeholder={t('login.first_name')}
-              className="w-full rounded-xl border border-slate-200 px-4 py-3 text-base outline-none focus:border-[#1E40AF] dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-100"
-            />
-            <button
-              type="submit"
-              disabled={busy || !phone.trim()}
-              className="w-full rounded-xl bg-[#1E40AF] py-3 font-semibold text-white disabled:opacity-50"
-            >
-              {busy ? t('login.sending') : t('login.get_code')}
-            </button>
-          </form>
-        ) : (
-          <form onSubmit={submitCode} className="mt-6 space-y-3">
-            <input
-              ref={codeRef}
-              type="text"
-              inputMode="numeric"
-              maxLength={CODE_LENGTH}
-              required
-              value={code}
-              onChange={(e) => setCode(e.target.value.replace(/\D/g, ''))}
-              placeholder="123456"
-              className="w-full rounded-xl border border-slate-200 px-4 py-3 text-center text-2xl tracking-[0.4em] outline-none focus:border-[#1E40AF] dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-100"
-            />
-            <button
-              type="submit"
-              disabled={busy || code.length < CODE_LENGTH}
-              className="w-full rounded-xl bg-[#1E40AF] py-3 font-semibold text-white disabled:opacity-50"
-            >
-              {busy ? t('login.verifying') : t('login.sign_in')}
-            </button>
-            <div className="flex items-center justify-between text-sm">
-              <button
-                type="button"
-                onClick={() => {
-                  setStep('phone');
-                  setCode('');
-                  setError('');
-                }}
-                className="text-slate-500 hover:underline dark:text-zinc-400"
-              >
-                Changer de numéro
+          ) : step === 'phone' ? (
+            <form onSubmit={submitPhone} className="space-y-3">
+              <input
+                type="tel"
+                inputMode="tel"
+                autoComplete="tel"
+                autoFocus
+                required
+                aria-label={t('login.phone_label')}
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+                placeholder={t('login.phone_example')}
+                className={FIELD}
+              />
+              <input
+                type="text"
+                autoComplete="given-name"
+                aria-label={t('login.first_name')}
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder={t('login.first_name')}
+                className={FIELD}
+              />
+              <button type="submit" disabled={busy || !phone.trim()} className={PRIMARY}>
+                {busy ? t('login.sending') : t('login.get_code')}
               </button>
-              <button
-                type="button"
-                disabled={cooldown > 0}
-                onClick={() => {
-                  sendCode(phone.trim()).catch(() => {});
-                  setCooldown(RESEND_COOLDOWN);
-                }}
-                className="text-[#1E40AF] disabled:text-slate-400 hover:underline dark:text-blue-400"
-              >
-                {cooldown > 0 ? `Renvoyer (${cooldown}s)` : t('login.resend')}
+            </form>
+          ) : (
+            <form onSubmit={submitCode} className="space-y-3">
+              <input
+                ref={codeRef}
+                type="text"
+                inputMode="numeric"
+                autoComplete="one-time-code"
+                maxLength={CODE_LENGTH}
+                required
+                aria-label={t('login.code_label')}
+                value={code}
+                onChange={(e) => setCode(e.target.value.replace(/\D/g, ''))}
+                placeholder="123456"
+                className={`${FIELD} text-center !text-[26px] font-semibold tracking-[0.35em]`}
+              />
+              <button type="submit" disabled={busy || code.length < CODE_LENGTH} className={PRIMARY}>
+                {busy ? t('login.verifying') : t('login.sign_in')}
               </button>
-            </div>
-          </form>
-        )}
+              <div className="flex items-center justify-between pt-1 text-[15px] text-black/65 dark:text-white/65">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setStep('phone');
+                    setCode('');
+                    setError('');
+                  }}
+                  className={LINK}
+                >
+                  {t('login.change_number')}
+                </button>
+                <button
+                  type="button"
+                  disabled={cooldown > 0}
+                  onClick={() => {
+                    sendCode(phone.trim()).catch(() => {});
+                    setCooldown(RESEND_COOLDOWN);
+                  }}
+                  className={LINK}
+                >
+                  {cooldown > 0 ? t('login.resend_in', { seconds: cooldown }) : t('login.resend')}
+                </button>
+              </div>
+            </form>
+          )}
 
-        {error && <p className="mt-3 text-sm text-red-500">{error}</p>}
+          {error && (
+            <p role="alert" className="mt-4 text-center text-[15px] text-red-600 dark:text-red-400">
+              {error}
+            </p>
+          )}
+        </div>
 
         <button
           type="button"
           onClick={() => {
-            setMode('qr');
+            setMode(mode === 'qr' ? 'phone' : 'qr');
             setStep('phone');
             setError('');
           }}
-          className="mt-6 w-full text-center text-sm text-slate-500 hover:underline dark:text-zinc-400"
+          className={`mt-9 text-[17px] font-bold tracking-[-0.02em] text-[#2236b6] dark:text-[#8c9bff] ${LINK}`}
         >
-          Revenir au code QR
+          {t(mode === 'qr' ? 'login.use_number' : 'login.back_to_qr')}
         </button>
-        </>
-        )}
       </div>
     </main>
   );

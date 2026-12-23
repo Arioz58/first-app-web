@@ -28,7 +28,12 @@
     "quote_audio": "Sesli mesaj",
     "quote_document": "Belge",
     "quote_location": "Konum",
-    "menu": "Menü"
+    "menu": "Menü",
+    "members_one": "{{count}} üye",
+    "members_other": "{{count}} üye",
+    "last_seen": "son görülme: {{date}} {{time}}",
+    "say_hello": "{{name}} ile sohbete başlayın!",
+    "start": "Sohbetin başlangıcı"
   },
   "details": {
     "mute": "Bildirimler",
@@ -184,9 +189,6 @@
   "login": {
     "title": "Nexa Web'e giriş",
     "qr_hint": "Bu kodu mobil uygulamadan tarayın.",
-    "qr_step1": "1. Telefonunuzda Nexa'yı açın",
-    "qr_step2": "2. Siz → Nexa Web bölümüne gidin",
-    "qr_step3": "3. Bu kodu tarayın",
     "qr_expired": "Kodun süresi doldu.",
     "qr_refresh": "Yeni kod oluştur",
     "by_phone": "Telefon numarasıyla giriş",
@@ -201,7 +203,19 @@
     "invalid_code": "Geçersiz kod",
     "qr_title": "Taranacak kod",
     "qr_failed": "Kod oluşturulamadı",
-    "qr_scan_hint": "Bu kodu telefonunuzla tarayın."
+    "code_sent": "Kod {{phone}} numarasına gönderildi.",
+    "change_number": "Numarayı değiştir",
+    "back_to_qr": "QR koda dön",
+    "use_number": "Numaramla giriş yap",
+    "resend_in": "Tekrar gönder ({{seconds}} sn)",
+    "qr_heading": "Tek bir taramayla\n*bağlanın.*",
+    "qr_help": "Telefonunuzda Nexa’yı açın, ardından Siz → Nexa Web.",
+    "phone_heading": "*Numaranız.*",
+    "code_heading": "*Kodunuz.*",
+    "phone_label": "Telefon numarası",
+    "phone_example": "+90 532 123 45 67",
+    "code_label": "SMS ile gelen kod",
+    "toggle_theme": "Temayı değiştir"
   },
   "list": {
     "title": "Sohbetler",
@@ -356,7 +370,10 @@
   "voice": {
     "recording": "Kaydediliyor…",
     "mic_denied": "Mikrofon kullanılamıyor. Tarayıcınızda erişime izin verin.",
-    "send": "Gönder"
+    "send": "Gönder",
+    "send_failed": "Sesli mesaj gönderilemedi: {{reason}}",
+    "play": "Oynat",
+    "pause": "Duraklat"
   },
   "system": {
     "member_added": "{{by}}, {{who}} kişisini ekledi",
@@ -509,5 +526,10 @@
     "audio_call": "Sesli arama",
     "video_call": "Görüntülü arama",
     "on_phone": "Aramalar telefondan yapılır"
-  }
+  },
+  "time": {
+    "today": "Bugün",
+    "yesterday": "Dün"
+  },
+  "server_error": "Sunucu hatası"
 }

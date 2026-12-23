@@ -28,7 +28,12 @@
     "quote_audio": "Voice message",
     "quote_document": "Document",
     "quote_location": "Location",
-    "menu": "Menu"
+    "menu": "Menu",
+    "members_one": "{{count}} member",
+    "members_other": "{{count}} members",
+    "last_seen": "last seen {{date}} at {{time}}",
+    "say_hello": "Say hello to {{name}}!",
+    "start": "Start of the conversation"
   },
   "details": {
     "mute": "Notifications",
@@ -184,9 +189,6 @@
   "login": {
     "title": "Sign in to Nexa Web",
     "qr_hint": "Scan this code from the mobile app.",
-    "qr_step1": "1. Open Nexa on your phone",
-    "qr_step2": "2. Go to You → Nexa Web",
-    "qr_step3": "3. Scan this code",
     "qr_expired": "Code expired.",
     "qr_refresh": "Generate a new code",
     "by_phone": "Sign in with phone number",
@@ -201,7 +203,19 @@
     "invalid_code": "Invalid code",
     "qr_title": "Code to scan",
     "qr_failed": "Could not generate the code",
-    "qr_scan_hint": "Scan this code with your phone."
+    "code_sent": "Code sent to {{phone}}.",
+    "change_number": "Change number",
+    "back_to_qr": "Back to the QR code",
+    "use_number": "Sign in with my number",
+    "resend_in": "Resend ({{seconds}}s)",
+    "qr_heading": "Sign in with\na simple *scan.*",
+    "qr_help": "On your phone, open Nexa, then You → Nexa Web.",
+    "phone_heading": "Your *number.*",
+    "code_heading": "Your *code.*",
+    "phone_label": "Phone number",
+    "phone_example": "+44 7400 123456",
+    "code_label": "Code received by SMS",
+    "toggle_theme": "Change theme"
   },
   "list": {
     "title": "Chats",
@@ -356,7 +370,10 @@
   "voice": {
     "recording": "Recording…",
     "mic_denied": "Microphone unavailable. Allow access in your browser.",
-    "send": "Send"
+    "send": "Send",
+    "send_failed": "Voice message not sent: {{reason}}",
+    "play": "Play",
+    "pause": "Pause"
   },
   "system": {
     "member_added": "{{by}} added {{who}}",
@@ -509,5 +526,10 @@
     "audio_call": "Voice call",
     "video_call": "Video call",
     "on_phone": "Calls take place on the phone"
-  }
+  },
+  "time": {
+    "today": "Today",
+    "yesterday": "Yesterday"
+  },
+  "server_error": "Server error"
 }

@@ -28,7 +28,12 @@
     "quote_audio": "Message vocal",
     "quote_document": "Document",
     "quote_location": "Position",
-    "menu": "Menu"
+    "menu": "Menu",
+    "members_one": "{{count}} membre",
+    "members_other": "{{count}} membres",
+    "last_seen": "vu le {{date}} à {{time}}",
+    "say_hello": "Dites bonjour à {{name}} !",
+    "start": "Début de la conversation"
   },
   "details": {
     "mute": "Notifications",
@@ -184,9 +189,6 @@
   "login": {
     "title": "Connexion à Nexa Web",
     "qr_hint": "Scannez ce code depuis l'application mobile.",
-    "qr_step1": "1. Ouvrez Nexa sur votre téléphone",
-    "qr_step2": "2. Allez dans Vous → Nexa Web",
-    "qr_step3": "3. Scannez ce code",
     "qr_expired": "Code expiré.",
     "qr_refresh": "Générer un nouveau code",
     "by_phone": "Se connecter par numéro",
@@ -201,7 +203,19 @@
     "invalid_code": "Code invalide",
     "qr_title": "Code à scanner",
     "qr_failed": "Impossible de générer le code",
-    "qr_scan_hint": "Scannez ce code avec votre téléphone."
+    "code_sent": "Code envoyé au {{phone}}.",
+    "change_number": "Changer de numéro",
+    "back_to_qr": "Revenir au code QR",
+    "use_number": "Se connecter avec mon numéro",
+    "resend_in": "Renvoyer ({{seconds}} s)",
+    "qr_heading": "Connectez-vous\nd’un simple *scan.*",
+    "qr_help": "Sur votre téléphone, ouvrez Nexa, puis Vous → Nexa Web.",
+    "phone_heading": "Votre *numéro.*",
+    "code_heading": "Votre *code.*",
+    "phone_label": "Numéro de téléphone",
+    "phone_example": "+33 6 12 34 56 78",
+    "code_label": "Code reçu par SMS",
+    "toggle_theme": "Changer de thème"
   },
   "list": {
     "title": "Discussions",
@@ -356,7 +370,10 @@
   "voice": {
     "recording": "Enregistrement…",
     "mic_denied": "Micro indisponible. Autorisez l'accès dans votre navigateur.",
-    "send": "Envoyer"
+    "send": "Envoyer",
+    "send_failed": "Échec de l'envoi du message vocal : {{reason}}",
+    "play": "Lire",
+    "pause": "Pause"
   },
   "system": {
     "member_added": "{{by}} a ajouté {{who}}",
@@ -509,5 +526,10 @@
     "audio_call": "Appel audio",
     "video_call": "Appel vidéo",
     "on_phone": "Les appels se passent sur le téléphone"
-  }
+  },
+  "time": {
+    "today": "Aujourd'hui",
+    "yesterday": "Hier"
+  },
+  "server_error": "Erreur serveur"
 }

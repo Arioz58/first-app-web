@@ -77,10 +77,13 @@ type RefreshResult =
 const refreshSession = async (): Promise<RefreshResult> => {
   if (refreshing) return refreshing;
 
+  // Pas de jeton du tout : il n'y a rien à renouveler, et rien à attendre d'un réessai.
+  // ⚠️ AVANT de poser `refreshing` : répondu à l'intérieur (jusqu'au 24/12), ce « refused » n'était
+  // jamais effacé et déconnectait l'utilisateur 15 min après sa connexion suivante.
+  const refreshToken = getRefreshToken();
+  if (!refreshToken) return { status: 'refused' as const };
+
   refreshing = (async () => {
-    const refreshToken = getRefreshToken();
-    // Pas de jeton du tout : il n'y a rien à renouveler, et rien à attendre d'un réessai.
-    if (!refreshToken) return { status: 'refused' as const };
     try {
       const res = await fetch(`${BASE_URL}/auth/refresh`, {
         method: 'POST',

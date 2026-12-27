@@ -1,5 +1,6 @@
 import i18n from '@/lib/i18n';
 import { BASE_URL } from './config';
+import { localizeDeletedName } from './deletedAccount';
 import {
   clearSession,
   getAccessToken,
@@ -171,7 +172,7 @@ export const apiRequest = async <T>(
 
   // 204 et corps vide : `res.json()` lèverait sur une réponse sans contenu.
   const text = await res.text();
-  const data = text ? JSON.parse(text) : null;
+  const data = text ? JSON.parse(localizeDeletedName(text)) : null;
 
   if (!res.ok) {
     const error = new Error(data?.message || i18n.t('server_error')) as ApiError;

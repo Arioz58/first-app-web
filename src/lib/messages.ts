@@ -1,3 +1,4 @@
+import { localizeDeletedName } from './deletedAccount';
 import i18n from '@/lib/i18n';
 import { apiRequest } from './api';
 import type { Member } from './conversations';
@@ -490,7 +491,7 @@ export const systemText = (
 ): string => {
   if (!raw) return '';
   try {
-    const { k, dur, ...params } = JSON.parse(raw) as Record<string, string>;
+    const { k, dur, ...params } = JSON.parse(localizeDeletedName(raw)) as Record<string, string>;
     if (!k) return '';
     if (dur) params.duration = t(`ephemeral.${dur}`);
     if (params.role) params.role = t(`roles.${params.role}`);

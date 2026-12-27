@@ -1571,10 +1571,14 @@ export default function ThreadPage() {
    * ⚠️ Modérateur INCLUS dans ceux qui peuvent écrire — c'est la règle du serveur
    * (`canManage`), et l'exclure ici bloquerait quelqu'un que le backend accepte.
    */
+  // L'autre a supprimé son compte : le fil se lit, on ne peut plus lui écrire.
+  const peerDeleted =
+    meta?.type === 'direct' && meta.members.some((m) => m.userId !== meId && !!m.user.deletedAt);
   const readOnly =
-    meta?.type === 'group' &&
-    meta.whoCanSend === 'admins' &&
-    !canManageMembers(meta.myRole as Role | undefined);
+    peerDeleted ||
+    (meta?.type === 'group' &&
+      meta.whoCanSend === 'admins' &&
+      !canManageMembers(meta.myRole as Role | undefined));
 
   /**
    * Épinglés présents dans le fil, du plus récent au plus ancien.
@@ -2013,7 +2017,7 @@ export default function ThreadPage() {
           l'autorise (`canManage`). */}
       {readOnly ? (
         <div className="border-t border-slate-200 bg-white px-4 py-4 text-center text-sm text-slate-400 dark:border-zinc-800 dark:bg-zinc-900">
-          {t('details.read_only')}
+          {t(peerDeleted ? 'deleted_account.peer' : 'details.read_only')}
         </div>
       ) : (
       <form

@@ -513,5 +513,9 @@
     "title": "Nexa Web, c’est sur *ordinateur.*",
     "body": "Sur téléphone et tablette, utilisez l’application Nexa.",
     "get_app": "Obtenir l’application"
+  },
+  "deleted_account": {
+    "name": "Compte supprimé",
+    "peer": "Ce compte a été supprimé."
   }
 }

@@ -764,7 +764,7 @@ export function DetailsPanel({
         )}
 
         {/* Gestion — conversation directe seulement : bloquer un groupe n'a pas de sens. */}
-        {!isGroup && other && (
+        {!isGroup && other && !other.user.deletedAt && (
           <Section title={t('details.management')}>
             <div className="px-4">
               <>

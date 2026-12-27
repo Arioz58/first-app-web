@@ -513,5 +513,9 @@
     "title": "Nexa Web yalnızca *bilgisayarda.*",
     "body": "Telefonda ve tablette Nexa uygulamasını kullanın.",
     "get_app": "Uygulamayı edinin"
+  },
+  "deleted_account": {
+    "name": "Silinmiş hesap",
+    "peer": "Bu hesap silindi."
   }
 }

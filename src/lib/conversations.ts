@@ -14,7 +14,8 @@ import { callText, type CallInfo } from '@/lib/calls';
 
 export type Member = {
   userId: string;
-  user: { id: string; name: string; photoUrl: string | null };
+  /** `deletedAt` : compte supprimé (métadonnées d'une conversation seulement). */
+  user: { id: string; name: string; photoUrl: string | null; deletedAt?: string | null };
 };
 
 export type LastMessage = {

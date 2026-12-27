@@ -28,8 +28,11 @@ navigateur et les appels partent vers `undefined`.
 - **Les jetons vivent dans `localStorage`**, pas dans un cookie `httpOnly` — écart assumé
   avec le mobile (qui utilise le trousseau chiffré) et documenté dans `src/lib/storage.ts`.
   ⚠️ Ils sont donc lisibles par tout script de la page : ce qui protège, c'est l'absence de
-  XSS. Trois mesures au Mois 5 : CSP stricte, CORS restreint côté backend, et révocation du
-  refresh token à la déconnexion (il dure 7 jours et rien ne l'invalide aujourd'hui).
+  XSS. Trois mesures en place : politique de contenu (CSP, `src/proxy.ts`), CORS restreint côté
+  backend, sessions révocables.
+- **Tout nouveau service appelé depuis le navigateur doit être ajouté à `src/proxy.ts`**, sinon il
+  est bloqué, avec pour seul signe une erreur dans la console. Stockage des médias : `MEDIA_ORIGINS`
+  (Vercel, facultative) si l'adresse change. Test : `~/tools/nexa-tests/web-csp.mjs`.
 - **L'aiguillage connecté / non connecté se fait côté client**, jamais dans un middleware :
   le serveur ne voit pas `localStorage`.
 - `src/lib/api.ts` ne lance **qu'un seul** rafraîchissement à la fois, même quand plusieurs

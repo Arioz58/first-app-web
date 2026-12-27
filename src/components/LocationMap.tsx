@@ -61,7 +61,9 @@ export function LocationMap({ lat, lon }: { lat: number; lon: number }) {
   }, [lat, lon]);
 
   return (
-    <span className="relative block h-40 w-full overflow-hidden rounded-lg">
+    // ⚠️ `isolate` : enferme les couches de Leaflet (jusqu'à 1000), qui passaient sinon par-dessus
+    // les fenêtres ouvertes au-dessus du fil.
+    <span className="relative isolate block h-40 w-full overflow-hidden rounded-lg">
       <span ref={hostRef} className="block h-full w-full" />
       {/*
         ⚠️ Repère en CSS plutôt qu'un marqueur Leaflet : ses icônes par défaut sont des images

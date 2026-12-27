@@ -194,7 +194,9 @@ export function MediaViewer({
     if (!current?.mediaUrl) return;
     const url = current.mediaUrl;
     try {
-      const res = await fetch(url);
+      // ⚠️ `no-store` : la photo affichée par `<img>` est en cache SANS en-têtes CORS ; la relire
+      // depuis ce cache ferait échouer la requête, et le repli ouvrirait un onglet.
+      const res = await fetch(url, { cache: 'no-store' });
       if (!res.ok) throw new Error(String(res.status));
       const blob = await res.blob();
       const href = URL.createObjectURL(blob);

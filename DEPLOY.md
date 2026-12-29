@@ -17,7 +17,8 @@ choses doivent être alignées, et l'oubli de la troisième est le piège classi
    ⚠️ **Sans cette variable, le site cherchera `localhost:3000`** — c'est-à-dire la machine
    du visiteur, pas le serveur. Rien ne fonctionnera, et l'erreur est silencieuse.
 
-5. **Deploy**. L'URL obtenue ressemble à `first-app-web.vercel.app`.
+5. **Deploy**. En service sur **https://web.nexatalk.io** depuis le 29/12/2026 (CNAME chez OVH vers
+   Vercel) ; l'ancienne adresse, `first-app-web-pi.vercel.app`, reste autorisée.
 
 ⚠️ Une variable `NEXT_PUBLIC_` est **incluse dans le build** : la modifier plus tard exige
 de **redéployer**, un simple redémarrage ne suffit pas.
@@ -40,7 +41,8 @@ document ou vocal ne fonctionne** : le navigateur bloque le téléversement.
 ```json
 "AllowedOrigins": [
   "http://localhost:3000",
-  "https://first-app-web.vercel.app"
+  "https://web.nexatalk.io",
+  "https://first-app-web-pi.vercel.app"
 ]
 ```
 

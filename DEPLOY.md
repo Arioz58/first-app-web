@@ -12,7 +12,7 @@ choses doivent être alignées, et l'oubli de la troisième est le piège classi
 
    | Name | Value |
    |---|---|
-   | `NEXT_PUBLIC_API_URL` | `https://first-app-backend-production-c2db.up.railway.app` |
+   | `NEXT_PUBLIC_API_URL` | `https://api.nexatalk.io` |
 
    ⚠️ **Sans cette variable, le site cherchera `localhost:3000`** — c'est-à-dire la machine
    du visiteur, pas le serveur. Rien ne fonctionnera, et l'erreur est silencieuse.

@@ -15,7 +15,7 @@ npm run dev
 
 | Variable | Rôle |
 |---|---|
-| `NEXT_PUBLIC_API_URL` | URL du backend. En local `http://localhost:3000`, en production l'URL Railway. |
+| `NEXT_PUBLIC_API_URL` | URL du backend. En local `http://localhost:3000`, en production `https://api.nexatalk.io`. |
 
 ⚠️ Le préfixe `NEXT_PUBLIC_` est obligatoire : sans lui la variable n'atteint pas le
 navigateur et les appels partent vers `undefined`.

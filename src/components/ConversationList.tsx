@@ -75,7 +75,7 @@ import {
   type PreviewKind,
 } from '@/lib/conversations';
 import { fetchMe, searchAllMessages, type Me, type MessageHit } from '@/lib/messages';
-import { connectSocket } from '@/lib/socket';
+import { connectSocket, retrySocket } from '@/lib/socket';
 import { subscribeConnection } from '@/lib/connection';
 import { playReceived } from '@/lib/sounds';
 import { setPanelCollapsed, usePanelCollapsed } from '@/lib/panel';
@@ -830,7 +830,10 @@ export function ConversationList({ initialCollapsed }: { initialCollapsed: boole
           liste. */}
       {banner === 'offline' && (
         <button
-          onClick={load}
+          onClick={() => {
+            load();
+            retrySocket();
+          }}
           className="mx-4 mb-2 flex items-center gap-2 rounded-xl bg-red-50 px-3 py-2.5 text-sm text-red-700 dark:bg-red-950/60 dark:text-red-300"
         >
           <IconOffline size={16} />

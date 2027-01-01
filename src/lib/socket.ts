@@ -1,5 +1,5 @@
 import { io, type Socket } from 'socket.io-client';
-import { refreshAccessToken } from './api';
+import { refreshSession } from './api';
 import { BASE_URL } from './config';
 import { setConnectionOffline } from './connection';
 import { getAccessToken, isTokenExpired } from './storage';
@@ -17,6 +17,39 @@ import { getAccessToken, isTokenExpired } from './storage';
  */
 
 let socket: Socket | null = null;
+
+const RETRY_MIN_MS = 2000;
+const RETRY_MAX_MS = 30_000;
+let retryTimer: ReturnType<typeof setTimeout> | null = null;
+let retryDelay = RETRY_MIN_MS;
+
+const clearRetry = () => {
+  if (retryTimer) clearTimeout(retryTimer);
+  retryTimer = null;
+};
+
+/**
+ * Nouvel essai après un renouvellement NON ABOUTI (serveur en peine, trop de demandes).
+ *
+ * ⚠️ Rien d'autre ne s'en charge : socket.io abandonne après un refus d'authentification. Le
+ * direct restait coupé sans un mot, même une fois la liste revenue (01/01/2027). Délai doublé à
+ * chaque échec et légèrement tiré au sort : les téléphones ne doivent pas revenir tous ensemble
+ * sur un serveur qui se relève.
+ *
+ * ⚠️ `socket.active` : tant que socket.io retente lui-même (réseau coupé), on n'y ajoute rien.
+ */
+const scheduleRetry = () => {
+  if (retryTimer || !socket || socket.active) return;
+  retryTimer = setTimeout(retrySocket, retryDelay * (0.75 + Math.random() / 2));
+  retryDelay = Math.min(retryDelay * 2, RETRY_MAX_MS);
+};
+
+/** Retente tout de suite (bouton « Réessayer »). Sans effet si la connexion vit ou se rétablit déjà. */
+export const retrySocket = () => {
+  clearRetry();
+  // Un jeton périmé est renouvelé par `connect_error`, comme à chaque tentative.
+  if (socket && !socket.active) socket.connect();
+};
 
 export const connectSocket = (): Socket => {
   if (socket) return socket;
@@ -48,7 +81,11 @@ export const connectSocket = (): Socket => {
     if (socket) socket.auth = { token: getAccessToken(), platform: 'web' };
   });
 
-  socket.on('connect', () => setConnectionOffline(false));
+  socket.on('connect', () => {
+    clearRetry();
+    retryDelay = RETRY_MIN_MS;
+    setConnectionOffline(false);
+  });
 
   /**
    * ⚠️ `io client disconnect` est NOTRE propre `disconnectSocket()` (changement de compte) :
@@ -107,8 +144,8 @@ export const connectSocket = (): Socket => {
       setConnectionOffline(true);
       return;
     }
-    const fresh = await refreshAccessToken();
-    if (!fresh || !socket) {
+    const fresh = await refreshSession();
+    if (fresh.status !== 'ok' || !socket) {
       /**
        * ⚠️ C'est ICI que la coupure devient réelle, et nulle part avant : le refus du
        * handshake sur jeton expiré est attendu, seul l'échec du renouvellement prouve qu'on ne
@@ -118,9 +155,11 @@ export const connectSocket = (): Socket => {
        * qu'aucune ne parlerait jamais.
        */
       setConnectionOffline(true);
+      // `refused` = session fermée : retenter n'y changerait rien.
+      if (fresh.status === 'unreachable') scheduleRetry();
       return;
     }
-    socket.auth = { token: fresh, platform: 'web' };
+    socket.auth = { token: fresh.token, platform: 'web' };
     socket.connect();
   });
 
@@ -138,6 +177,7 @@ export const getSocket = (): Socket | null => socket;
  * les handshakes.
  */
 export const disconnectSocket = () => {
+  clearRetry();
   socket?.disconnect();
   socket = null;
 };

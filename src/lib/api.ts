@@ -75,7 +75,7 @@ type RefreshResult =
   | { status: 'refused' }
   | { status: 'unreachable' };
 
-const refreshSession = async (): Promise<RefreshResult> => {
+export const refreshSession = async (): Promise<RefreshResult> => {
   if (refreshing) return refreshing;
 
   // Pas de jeton du tout : il n'y a rien à renouveler, et rien à attendre d'un réessai.
@@ -120,17 +120,6 @@ const refreshSession = async (): Promise<RefreshResult> => {
   })();
 
   return refreshing;
-};
-
-/**
- * Façade pour le socket, qui n'a besoin que du jeton.
- *
- * ⚠️ Il n'a pas à distinguer les deux échecs : en cas d'échec il ne touche à rien et laisse
- * sa propre mécanique de reconnexion réessayer plus tard.
- */
-export const refreshAccessToken = async (): Promise<string | null> => {
-  const result = await refreshSession();
-  return result.status === 'ok' ? result.token : null;
 };
 
 export const apiRequest = async <T>(
